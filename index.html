@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상관관계 프로젝트 주제 선정 가이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+        }
+        
+        .step-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .step-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .checklist {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #667eea;
+            border-radius: 5px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .good-example {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .good-example::before {
+            content: "✅ 좋은 예시";
+            display: block;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .bad-example {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .bad-example::before {
+            content: "❌ 피해야 할 예시";
+            display: block;
+            font-weight: bold;
+            color: #dc3545;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .tip-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .tip-box::before {
+            content: "💡 꿀팁";
+            display: block;
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .warning-box {
+            background: #ffe5e5;
+            border-left: 5px solid #ff6b6b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box::before {
+            content: "⚠️ 주의사항";
+            display: block;
+            font-weight: bold;
+            color: #c92a2a;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .flow-item {
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px 30px;
+            margin: 10px 0;
+            border-radius: 15px;
+            min-width: 300px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.2);
+        }
+        
+        .flow-arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 5px 0;
+        }
+        
+        .worksheet {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 2px dashed #667eea;
+        }
+        
+        .worksheet-field {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .worksheet-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 10px 0;
+        }
+        
+        strong {
+            color: #667eea;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 상관관계 프로젝트 주제 선정 가이드</h1>
+        <p class="subtitle">좋은 주제는 프로젝트 성공의 절반! 이 가이드를 따라 나만의 연구 주제를 찾아보세요.</p>
+        
+        <div class="step-box">
+            <h3>🎯 좋은 연구 주제의 3가지 조건</h3>
+            <ol style="color: white; margin-left: 20px; font-size: 1.1em;">
+                <li><strong>측정 가능해야 해요</strong> - 숫자로 나타낼 수 있는 것</li>
+                <li><strong>현실적으로 수집 가능해야 해요</strong> - 2주 안에 20개 이상 데이터 확보</li>
+                <li><strong>내가 궁금해야 해요</strong> - 진짜 알고 싶은 것</li>
+            </ol>
+        </div>
+        
+        <h2>📝 STEP 1: 관심 주제 찾기</h2>
+        
+        <h3>✨ 아이디어 떠올리기 질문들</h3>
+        <div class="checklist">
+            <div class="checklist-item">
+                <div class="checkbox">❓</div>
+                <div>평소에 <strong>"왜 그럴까?"</strong> 궁금했던 것이 있나요?</div>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox">❓</div>
+                <div>나와 친구들이 <strong>다른 점</strong>이 무엇인가요?</div>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox">❓</div>
+                <div>요즘 나의 <strong>일상생활</strong>에서 자주 하는 활동은?</div>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox">❓</div>
+                <div>건강, 성적, 기분에 <strong>영향을 주는 것</strong>은 무엇일까요?</div>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox">❓</div>
+                <div>과학 시간에 배운 내용 중 <strong>실생활과 연결</strong>되는 것은?</div>
+            </div>
+        </div>
+        
+        <div class="tip-box">
+            <strong>브레인스토밍 방법:</strong>
+            <ul>
+                <li>5분 동안 생각나는 모든 주제를 적어보세요 (최소 10개)</li>
+                <li>친구들과 이야기하면서 아이디어를 공유하세요</li>
+                <li>"~할수록 ~할까?" 형태로 질문을 만들어보세요</li>
+            </ul>
+        </div>
+        
+        <h2>🔍 STEP 2: 주제를 구체화하기</h2>
+        
+        <p>막연한 주제를 <strong>두 개의 측정 가능한 변수</strong>로 만들어야 해요.</p>
+        
+        <div class="flowchart">
+            <div class="flow-item" style="background: #ffe5e5;">관심 분야 정하기<br><small>(예: 게임)</small></div>
+            <div class="flow-arrow">⬇️</div>
+            <div class="flow-item" style="background: #fff3cd;">측정 가능한 것 찾기<br><small>(예: 게임 시간)</small></div>
+            <div class="flow-arrow">⬇️</div>
+            <div class="flow-item" style="background: #d4edda;">연관된 다른 변수 찾기<br><small>(예: 수면 시간)</small></div>
+            <div class="flow-arrow">⬇️</div>
+            <div class="flow-item" style="background: #cfe2ff;">연구 질문 완성!<br><small>(예: 게임 시간이 길수록 수면 시간이 짧을까?)</small></div>
+        </div>
+        
+        <h3>📊 변수 선택 체크리스트</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>질문</th>
+                    <th>확인</th>
+                    <th>설명</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>숫자로 측정할 수 있나요?</td>
+                    <td style="text-align: center;">⬜</td>
+                    <td>시간, 점수, 개수, 거리, 무게 등</td>
+                </tr>
+                <tr>
+                    <td>20개 이상 데이터를 모을 수 있나요?</td>
+                    <td style="text-align: center;">⬜</td>
+                    <td>설문, 실험, 측정 가능</td>
+                </tr>
+                <tr>
+                    <td>2주 안에 수집할 수 있나요?</td>
+                    <td style="text-align: center;">⬜</td>
+                    <td>현실적인 기간</td>
+                </tr>
+                <tr>
+                    <td>객관적으로 측정 가능한가요?</td>
+                    <td style="text-align: center;">⬜</td>
+                    <td>애매하지 않은 기준</td>
+                </tr>
+                <tr>
+                    <td>윤리적으로 문제없나요?</td>
+                    <td style="text-align: center;">⬜</td>
+                    <td>개인정보 보호, 안전</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>✅ 좋은 주제 vs 피해야 할 주제</h2>
+        
+        <div class="good-example">
+            <strong>주제:</strong> "하루 물 섭취량과 피부 수분도"<br>
+            <strong>이유:</strong>
+            <ul>
+                <li>✓ 구체적으로 측정 가능 (물 양: mL, 피부 수분도: 측정기 사용)</li>
+                <li>✓ 데이터 수집 쉬움 (학급 친구들 설문 + 측정)</li>
+                <li>✓ 현실적 기간 (1주일이면 충분)</li>
+                <li>✓ 과학 융합 (생물 - 인체, 수분 대사)</li>
+            </ul>
+        </div>
+        
+        <div class="bad-example">
+            <strong>주제:</strong> "성격과 인기도"<br>
+            <strong>문제점:</strong>
+            <ul>
+                <li>✗ 측정이 애매함 (성격을 어떻게 숫자로? 인기도 기준은?)</li>
+                <li>✗ 주관적 판단 (사람마다 다르게 평가 가능)</li>
+                <li>✗ 윤리적 문제 (친구들 서열화, 상처 줄 수 있음)</li>
+            </ul>
+        </div>
+        
+        <div class="good-example">
+            <strong>주제:</strong> "공부 시간과 수학 모의고사 점수"<br>
+            <strong>이유:</strong>
+            <ul>
+                <li>✓ 명확한 숫자 (시간, 점수)</li>
+                <li>✓ 이미 존재하는 데이터 활용 (최근 시험)</li>
+                <li>✓ 학급 친구들에게 설문 가능</li>
+            </ul>
+        </div>
+        
+        <div class="bad-example">
+            <strong>주제:</strong> "날씨와 범죄율"<br>
+            <strong>문제점:</strong>
+            <ul>
+                <li>✗ 데이터 수집 불가능 (경찰청 데이터 필요, 중학생이 구하기 어려움)</li>
+                <li>✗ 변수 통제 어려움 (다른 요인이 너무 많음)</li>
+                <li>✗ 주제가 너무 큼 (전문 연구자 수준)</li>
+            </ul>
+        </div>
+        
+        <h2>🚫 이런 주제는 피하세요!</h2>
+        
+        <div class="warning-box">
+            <strong>1. 측정이 불가능하거나 애매한 주제</strong>
+            <ul>
+                <li>❌ "외모와 자신감" → 외모를 어떻게 숫자로?</li>
+                <li>✅ "셀카 찍는 횟수와 자존감 점수" → 둘 다 측정 가능</li>
+            </ul>
+            
+            <strong>2. 데이터 수집이 불가능한 주제</strong>
+            <ul>
+                <li>❌ "흡연량과 폐활량" → 중학생 흡연 데이터 수집 불가</li>
+                <li>✅ "운동 시간과 폐활량" → 측정 가능</li>
+            </ul>
+            
+            <strong>3. 시간이 너무 오래 걸리는 주제</strong>
+            <ul>
+                <li>❌ "식물 성장과 온도" (3개월 관찰 필요)</li>
+                <li>✅ "온도와 씨앗 발아율" (1주일이면 충분)</li>
+            </ul>
+            
+            <strong>4. 윤리적 문제가 있는 주제</strong>
+            <ul>
+                <li>❌ "성적과 가정 형편" → 개인정보, 차별 우려</li>
+                <li>✅ "학원 수와 성적" → 민감하지 않은 정보</li>
+            </ul>
+            
+            <strong>5. 너무 뻔한 주제</strong>
+            <ul>
+                <li>❌ "키와 몸무게" → 누구나 아는 당연한 관계</li>
+                <li>✅ "수면 자세와 목 통증" → 참신하고 궁금한 주제</li>
+            </ul>
+        </div>
+        
+        <h2>📋 주제 선정 워크시트</h2>
+        
+        <div class="worksheet">
+            <p style="text-align: center; font-weight: bold; margin-bottom: 20px; font-size: 1.2em;">
+                이 워크시트를 작성하면 주제가 완성됩니다!
+            </p>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">1. 나의 관심 분야 (3개 적기)</span>
+                <p style="color: #999;">예: 게임, K-POP, 운동, SNS, 유튜브, 수면, 간식, 학습 등</p>
+                <div style="margin-top: 10px;">
+                    ① ________________________________<br>
+                    ② ________________________________<br>
+                    ③ ________________________________
+                </div>
+            </div>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">2. 선택한 관심 분야</span>
+                <div style="margin-top: 10px;">
+                    ________________________________________
+                </div>
+            </div>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">3. 독립변수 (원인이 되는 것, X축)</span>
+                <p style="color: #999;">무엇을 변화시켜볼까요? 측정 단위도 함께 적으세요.</p>
+                <div style="margin-top: 10px;">
+                    변수: ________________________________________<br>
+                    단위: ________________________________________<br>
+                    측정 방법: ____________________________________
+                </div>
+            </div>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">4. 종속변수 (결과가 되는 것, Y축)</span>
+                <p style="color: #999;">무엇이 영향을 받을까요? 측정 단위도 함께 적으세요.</p>
+                <div style="margin-top: 10px;">
+                    변수: ________________________________________<br>
+                    단위: ________________________________________<br>
+                    측정 방법: ____________________________________
+                </div>
+            </div>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">5. 연구 질문 (완전한 문장으로)</span>
+                <p style="color: #999;">"[독립변수]가 [종속변수]에 영향을 줄까?" 형태로 작성</p>
+                <div style="margin-top: 10px;">
+                    ________________________________________<br>
+                    ________________________________________
+                </div>
+            </div>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">6. 가설 (예상되는 답)</span>
+                <p style="color: #999;">"[독립변수]가 증가할수록 [종속변수]가 증가/감소할 것이다"</p>
+                <div style="margin-top: 10px;">
+                    ________________________________________<br>
+                    ________________________________________
+                </div>
+            </div>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">7. 데이터 수집 계획</span>
+                <div style="margin-top: 10px;">
+                    방법: ⬜ 설문  ⬜ 실험  ⬜ 관찰  ⬜ 기존 자료<br>
+                    대상: ________________________________________<br>
+                    필요 개수: __________개 (최소 20개)<br>
+                    기간: ________________________________________
+                </div>
+            </div>
+            
+            <div class="worksheet-field">
+                <span class="worksheet-label">8. 체크리스트 (모두 ✓ 해야 합니다!)</span>
+                <div style="margin-top: 10px;">
+                    ⬜ 두 변수 모두 숫자로 측정 가능<br>
+                    ⬜ 20개 이상 데이터 수집 가능<br>
+                    ⬜ 2주 안에 수집 가능<br>
+                    ⬜ 측정 방법이 객관적<br>
+                    ⬜ 윤리적 문제 없음<br>
+                    ⬜ 내가 진짜 궁금함
+                </div>
+            </div>
+        </div>
+        
+        <h2>🌟 주제 확정 전 최종 점검</h2>
+        
+        <div class="tip-box">
+            <strong>선생님께 이렇게 물어보세요:</strong>
+            <ol>
+                <li>"이 주제로 20개 이상 데이터를 모을 수 있을까요?"</li>
+                <li>"측정 방법이 적절한가요?"</li>
+                <li>"윤리적으로 문제가 없을까요?"</li>
+                <li>"더 구체화할 필요가 있을까요?"</li>
+            </ol>
+        </div>
+        
+        <div class="tip-box">
+            <strong>모둠원들과 이렇게 토의하세요:</strong>
+            <ul>
+                <li>모두가 흥미를 느끼는 주제인가요?</li>
+                <li>역할 분담이 가능한가요?</li>
+                <li>필요한 도구나 자료를 구할 수 있나요?</li>
+            </ul>
+        </div>
+        
+        <h2>💡 자주 묻는 질문 (FAQ)</h2>
+        
+        <div class="checklist">
+            <div class="checklist-item">
+                <div style="color: #667eea; font-weight: bold; margin-right: 10px;">Q.</div>
+                <div>
+                    <strong>주제가 너무 많아서 고르기 어려워요!</strong><br>
+                    <span style="color: #666;">A. 이 세 가지 기준으로 좁혀보세요: ① 가장 궁금한 것 ② 데이터 수집이 쉬운 것 ③ 과학과 연결되는 것</span>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div style="color: #667eea; font-weight: bold; margin-right: 10px;">Q.</div>
+                <div>
+                    <strong>다른 팀과 주제가 비슷하면 안 되나요?</strong><br>
+                    <span style="color: #666;">A. 괜찮아요! 같은 주제라도 데이터나 접근 방법이 다를 수 있고, 서로 비교해보면 더 재미있어요.</span>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div style="color: #667eea; font-weight: bold; margin-right: 10px;">Q.</div>
+                <div>
+                    <strong>주제를 바꿀 수 있나요?</strong><br>
+                    <span style="color: #666;">A. 데이터 수집 시작 전이라면 가능해요. 하지만 계획을 잘 세워서 바꾸지 않도록 하는 게 좋아요.</span>
+                </div>
+            </div>
+            
+            <div class="checklist-item">
+                <div style="color: #667eea; font-weight: bold; margin-right: 10px;">Q.</div>
+                <div>
+                    <strong>예상 결과가 뻔해도 괜찮나요?</strong><br>
+                    <span style="color: #666;">A. 네! 중요한 건 "왜 그럴까?"를 데이터로 확인하는 과정이에요. 예상과 다른 결과가 나올 수도 있어요.</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step-box">
+            <h3>🎉 주제가 정해졌다면?</h3>
+            <p style="color: white;">다음 단계로 넘어가세요:</p>
+            <ol style="color: white; margin-left: 20px; font-size: 1.1em;">
+                <li>선생님께 주제 승인 받기</li>
+                <li>구체적인 데이터 수집 계획 세우기</li>
+                <li>모둠원들과 역할 분담하기</li>
+                <li>필요한 도구나 자료 준비하기</li>
+            </ol>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px; padding: 30px; background: #f8f9fa; border-radius: 15px;">
+            <p style="font-size: 1.3em; color: #667eea; font-weight: bold;">
+                좋은 주제 선정이 프로젝트 성공의 시작입니다! 💪
+            </p>
+            <p style="margin-top: 10px; color: #666;">
+                고민하며 선택한 주제가 가장 좋은 주제예요. 화이팅! 🚀
+            </p>
+        </div>
+    </div>
+</body>
+</html>
